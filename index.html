@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Job Prep Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f5;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        th {
+            background: #222;
+            color: #fff;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .note {
+            max-width: 800px;
+            margin: 25px auto;
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 6px solid #ffc107;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: #ffe5e5;
+            border-left: 6px solid #e53935;
+            padding: 15px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #4caf50;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 20px;
+            border: none;
+            background: #222;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Job Preparation Dashboard</h1>
+
+        <!-- DAILY TIMETABLE -->
+        <div class="card">
+            <h2>Daily Timetable (5:00 – 8:00 AM)</h2>
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Task</th>
+                </tr>
+                <tr>
+                    <td>5:00 – 5:10</td>
+                    <td>Wake up, wash, water (NO phone)</td>
+                </tr>
+                <tr>
+                    <td>5:10 – 6:10</td>
+                    <td>Core Skill (React / Backend / Project)</td>
+                </tr>
+                <tr>
+                    <td>6:10 – 6:50</td>
+                    <td>DSA (1–2 problems)</td>
+                </tr>
+                <tr>
+                    <td>6:50 – 7:20</td>
+                    <td>JavaScript Interview Concepts</td>
+                </tr>
+                <tr>
+                    <td>7:20 – 7:45</td>
+                    <td>English + Communication</td>
+                </tr>
+                <tr>
+                    <td>7:45 – 8:00</td>
+                    <td>Aptitude / Resume / Revision</td>
+                </tr>
+            </table>
+
+            <div class="note">
+                Rule: If you skip the start, the whole day collapses.
+            </div>
+        </div>
+
+
+        <!-- WEEKLY CHECKLIST -->
+        <div class="card">
+            <h2>Weekly Checklist</h2>
+
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0% Completed</div>
+            </div>
+
+            <h3>React</h3>
+            <ul>
+                <li><input type="checkbox" data-id="react1"> Learned 2–3 React concepts</li>
+                <li><input type="checkbox" data-id="react2"> Built component without tutorial</li>
+                <li><input type="checkbox" data-id="react3"> Used hooks correctly</li>
+                <li><input type="checkbox" data-id="react4"> Fixed bugs myself</li>
+                <li><input type="checkbox" data-id="react5"> Explained code aloud</li>
+            </ul>
+
+            <h3>Backend / Project</h3>
+            <ul>
+                <li><input type="checkbox" data-id="proj1"> Worked on backend</li>
+                <li><input type="checkbox" data-id="proj2"> Implemented API</li>
+                <li><input type="checkbox" data-id="proj3"> Connected frontend & backend</li>
+                <li><input type="checkbox" data-id="proj4"> Error handling</li>
+                <li><input type="checkbox" data-id="proj5"> Code pushed to GitHub</li>
+            </ul>
+
+            <h3>DSA</h3>
+            <ul>
+                <li><input type="checkbox" data-id="dsa1"> Solved problems</li>
+                <li><input type="checkbox" data-id="dsa2"> Revised mistakes</li>
+                <li><input type="checkbox" data-id="dsa3"> Complexity understood</li>
+                <li><input type="checkbox" data-id="dsa4"> Can explain solution</li>
+            </ul>
+
+            <h3>JavaScript</h3>
+            <ul>
+                <li><input type="checkbox" data-id="js1"> Core concepts</li>
+                <li><input type="checkbox" data-id="js2"> Understood why</li>
+                <li><input type="checkbox" data-id="js3"> Explained aloud</li>
+                <li><input type="checkbox" data-id="js4"> Wrote examples</li>
+            </ul>
+
+            <h3>English & Aptitude</h3>
+            <ul>
+                <li><input type="checkbox" data-id="eng1"> Spoke English daily</li>
+                <li><input type="checkbox" data-id="eng2"> Explained project</li>
+                <li><input type="checkbox" data-id="apt1"> Aptitude practice</li>
+            </ul>
+
+            <div class="warning">
+                Below 70% by Sunday = you didn’t take the week seriously.
+            </div>
+
+            <div class="warning">
+                If DSA or Project remains unchecked → the week is wasted.
+            </div>
+
+            <button class="reset-btn" onclick="resetChecklist()">Reset Weekly Checklist</button>
+        </div>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = [...checkboxes].filter(cb => cb.checked).length;
+            const percentage = Math.round((checked / total) * 100);
+
+            progressFill.style.width = percentage + '%';
+            progressText.textContent = `${percentage}% Completed`;
+        }
+
+        // Load saved state
+        checkboxes.forEach(cb => {
+            const saved = localStorage.getItem(cb.dataset.id);
+            cb.checked = saved === "true";
+        });
+
+        updateProgress();
+
+        // Save & update on change
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                localStorage.setItem(cb.dataset.id, cb.checked);
+                updateProgress();
+            });
+        });
+
+        function resetChecklist() {
+            if (!confirm("Reset checklist for new week?")) return;
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                localStorage.setItem(cb.dataset.id, false);
+            });
+            updateProgress();
+        }
+    </script>
+
+</body>
+
+</html>
